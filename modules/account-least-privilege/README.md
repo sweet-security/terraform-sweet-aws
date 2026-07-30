@@ -1,13 +1,13 @@
 # account-least-privilege
 
-Creates the IAM role Sweet assumes to read a single AWS account, with an explicit
+Creates the IAM role Sweet assumes to read a single AWS account, with an inline
 least-privilege read policy instead of the AWS `ReadOnlyAccess` managed policy.
 
 Resources created:
 
 - IAM role trusting Sweet's account, optionally
   conditioned on `sts:ExternalId`.
-- Customer-managed policy listing only the read actions Sweet uses, attached to that role.
+- Inline role policy listing only the read actions Sweet uses.
 
 ## Usage
 
@@ -25,9 +25,9 @@ module "sweet" {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `role_name` | `string` | `"sweet-security-readonly"` | Name of the IAM role. Also used as the policy name. |
+| `role_name` | `string` | `"sweet-security-readonly"` | Name of the IAM role. |
 | `external_id` | `string` | `null` | Optional external ID required when assuming the role. Empty string is treated as unset. |
-| `tags` | `map(string)` | `{}` | Tags applied to the role and policy. Not required by Sweet. |
+| `tags` | `map(string)` | `{}` | Tags applied to the IAM role. Not required by Sweet. |
 
 ## Outputs
 
@@ -39,4 +39,4 @@ module "sweet" {
 ## Requirements
 
 - Terraform with the `aws` provider configured for the account you want monitored.
-- Permissions to create IAM roles and policies in that account.
+- Permissions to create IAM roles and attach inline role policies in that account.

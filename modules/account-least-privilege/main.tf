@@ -37,7 +37,7 @@ resource "aws_iam_role" "sweet" {
 }
 
 resource "aws_iam_role_policy" "sweet_readonly_policy" {
-  name   = var.role_name
-  role   = aws_iam_role.sweet.id
+  name = "sweet-security-least-privilege"
+  role = aws_iam_role.sweet.id
   policy = data.aws_iam_policy_document.sweet_readonly_permissions.json
 }
