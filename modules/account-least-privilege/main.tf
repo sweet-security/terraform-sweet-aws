@@ -29,13 +29,6 @@ data "aws_iam_policy_document" "sweet_readonly_permissions" {
   }
 }
 
-resource "aws_iam_policy" "sweet_readonly_policy" {
-  name = var.role_name
-  description = "Read-only permissions for Sweet"
-  policy = data.aws_iam_policy_document.sweet_readonly_permissions.json
-  tags = var.tags
-}
-
 resource "aws_iam_role" "sweet" {
   description = "Sweet role for AWS"
   name = var.role_name
@@ -43,7 +36,8 @@ resource "aws_iam_role" "sweet" {
   tags = var.tags
 }
 
-resource "aws_iam_role_policy_attachment" "sweet_policy_attachment" {
-  role = aws_iam_role.sweet.id
-  policy_arn = aws_iam_policy.sweet_readonly_policy.arn
+resource "aws_iam_role_policy" "sweet_readonly_policy" {
+  name   = var.role_name
+  role   = aws_iam_role.sweet.id
+  policy = data.aws_iam_policy_document.sweet_readonly_permissions.json
 }
