@@ -254,7 +254,7 @@ locals {
 variable "role_name" {
   type = string
   default = "sweet-security-readonly"
-  description = "Name of the IAM role. Will be used as the managed policy name as well."
+  description = "Name of the IAM role."
 }
 
 variable "external_id" {

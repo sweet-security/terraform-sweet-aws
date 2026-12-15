@@ -12,6 +12,7 @@ read-only IAM role. These modules create that role.
 | [`modules/account`](modules/account) | Read-only role for a single AWS account, with the AWS `ReadOnlyAccess` managed policy. |
 | [`modules/account-least-privilege`](modules/account-least-privilege) | Read-only role for a single AWS account, limited to the specific API actions Sweet uses. |
 | [`modules/organization`](modules/organization) | Read-only role, with the AWS `ReadOnlyAccess` managed policy, in every account of an AWS Organization. Apply it in the management account. |
+| [`modules/organization-least-privilege`](modules/organization-least-privilege) | Read-only role in every account of an AWS Organization, limited to the specific API actions Sweet uses. Apply it in the management account. |
 
 ## Usage
 
