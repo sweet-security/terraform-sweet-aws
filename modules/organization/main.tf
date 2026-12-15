@@ -59,7 +59,7 @@ resource "aws_iam_role_policy" "sweet_organization_account_lister" {
 }
 
 resource "aws_cloudformation_stack_set" "sweet" {
-  name             = "sweet-security-stack-set-role-creator"
+  name             = var.stack_set_name
   description      = "StackSet to create Sweet Security's roles across accounts in your organization"
   permission_model = "SERVICE_MANAGED"
   capabilities     = ["CAPABILITY_NAMED_IAM"]

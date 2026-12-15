@@ -35,6 +35,17 @@ variable "ssm_parameter_name" {
   }
 }
 
+variable "stack_set_name" {
+  description = "Name of the StackSet that creates the read-only role in every account but the management account."
+  type        = string
+  default     = "sweet-security-stack-set-role-creator"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z][a-zA-Z0-9-]{0,127}$", var.stack_set_name))
+    error_message = "A StackSet name is 1 to 128 letters, digits or hyphens, and starts with a letter."
+  }
+}
+
 variable "external_id" {
   description = "Optional. The external ID Sweet Security presents when it assumes the roles. Enter the same value in Sweet. Empty string is treated as unset."
   type        = string

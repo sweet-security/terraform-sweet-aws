@@ -39,6 +39,7 @@ module "sweet" {
 | `sweet_security_organization_role_name` | `string` | `"sweet-security-organization-role"` | Name of the role Sweet assumes in the management account to list the organization's accounts. |
 | `sweet_security_role_name` | `string` | `"sweet-security-read-only"` | Name of the read-only role created in every account. |
 | `ssm_parameter_name` | `string` | `"sweet-security-role-name"` | Name of the SSM parameter holding the read-only role's name. A path must start with `/`. |
+| `stack_set_name` | `string` | `"sweet-security-stack-set-role-creator"` | Name of the StackSet that creates the read-only role in every account but the management account. |
 | `external_id` | `string` | `null` | Optional external ID required when assuming the roles. Empty string is treated as unset. |
 
 ## Outputs
@@ -59,5 +60,6 @@ module "sweet" {
 - Permissions to create IAM roles and policies, SSM parameters and
   CloudFormation StackSets in the management account.
 
-The StackSet is named `sweet-security-stack-set-role-creator`, so the module can
-be applied only once per account and region.
+StackSet and SSM parameter names are unique per account and region, and role
+names per account. To apply the module more than once in the same account, give
+each instance its own `stack_set_name`, `ssm_parameter_name` and role names.
