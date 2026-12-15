@@ -19,8 +19,7 @@ Resources created:
   StackSet doesn't deploy to.
 
 Every read-only role gets an inline policy listing only the read actions Sweet
-uses. The list in `variables.tf` is the same as in
-[`account-least-privilege`](../account-least-privilege); change both together.
+uses, the same ones as [`account-least-privilege`](../account-least-privilege).
 
 Every role trusts Sweet's account, optionally conditioned on `sts:ExternalId`.
 
